@@ -1,0 +1,21 @@
+name: build-veinminer
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip VeinMiner-fabric-1.21.1-source.zip -d proj_vein
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+      - run: gradle build
+        working-directory: proj_vein
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veinminer-jar
+          path: proj_vein/build/libs/*.jar
